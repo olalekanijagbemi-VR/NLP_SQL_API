@@ -12,7 +12,9 @@ venv/
 
 # Env / secrets
 .env
-.env.*
+.env.local
+.env.*.local
+!.env.example
 
 # Databases
 *.db
