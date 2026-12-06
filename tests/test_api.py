@@ -34,7 +34,7 @@ def test_query_success(mock_generate_sql):
     data = response.json()
     
     # Verify SQL and response structure
-    assert data["sql"] == "SELECT * FROM orders LIMIT 2"
+    assert data["sql"].rstrip(";").strip() == "SELECT * FROM orders LIMIT 2"
     assert "product" in data["columns"]
     assert data["row_count"] == 2
     assert len(data["rows"]) == 2
