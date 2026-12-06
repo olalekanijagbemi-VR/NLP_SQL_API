@@ -24,10 +24,20 @@ jobs:
         pip install -r requirements.txt
         pip install pytest httpx
 
+    - name: Create test database
+      run: |
+        mkdir -p data
+        python -c "
+import sqlite3
+conn = sqlite3.connect('data/sales.sqlite')
+conn.execute('CREATE TABLE orders (id INTEGER PRIMARY KEY, product TEXT, amount REAL)')
+conn.execute('INSERT INTO orders (product, amount) VALUES (\'Laptop\', 1200.50)')
+conn.commit()
+"
+
     - name: Run tests
       env:
-        # Provide a dummy key for tests so they don't fail on missing env
         GROQ_API_KEY: "dummy-key-for-ci"
-        API_KEYS: "test-key"
+        API_KEYS: "dev-key-change-me"
       run: |
         pytest tests/ -v

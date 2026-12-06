@@ -7,7 +7,8 @@ client = TestClient(app)
 settings = get_settings()
 
 # Use the first key from .env for the test
-TEST_API_KEY = list(settings.api_key_set)[0]
+import os
+TEST_API_KEY = os.environ.get('API_KEYS', 'dev-key-change-me')
 
 def test_health_check():
     response = client.get("/health")
