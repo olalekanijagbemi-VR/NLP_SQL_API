@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Mount data dir so local SQLite files are available in the container
+      - ./data:/app/data
+    restart: unless-stopped
